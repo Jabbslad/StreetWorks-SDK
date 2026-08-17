@@ -2599,6 +2599,36 @@ overlapping but not identical road-network coverage (see below), so the
 comparison usually shows DGT thinner and Consell de Mallorca richer for
 the same real area, not a clean present/absent split.
 
+### Works near here
+
+`streetworks.query.works_near` (also `works_near_usrn`) is the join
+layer on top of those converters: a WGS84 point and/or a UK USRN, plus a
+radius, in; a mixed list of canonical `Works` out. It is a **documented
+v1 subset**, not a query over every registered provider — the registry
+deliberately does not grow a uniform `search()` that would hide a 170 MB
+download or a mixed-CRS trap behind one call.
+
+```python
+from streetworks import works_near
+
+# Traffic Wales (keyless). Add national_highways_key=... for the SRN.
+for hit in works_near(51.78344, -2.939548, radius_m=5_000):
+    print(hit.provider, hit.distance_m, hit.works.reference, hit.works.territory)
+```
+
+v1's distance path is WGS84 (`EPSG:4326`) haversine only — source
+coordinates are never reprojected. Street Manager (BNG) and SRWR
+(no coordinates on the common model) join only on the USRN path, and
+only when you pass a `StreetManagerClient` or a local SRWR extract.
+TrafficWatchNI, OS Open USRN, TfL (no provider here), credential-gated
+scaffolds, and every non-UK feed are out of v1; see
+`streetworks.query`'s module docstring for the full who-and-why.
+Records from two providers that look like the same worksite are both
+kept — see [Never deduplicate across providers](#never-deduplicate-across-providers).
+
+Try it: `python examples/works_near.py` (optional `--nh-key`, `--usrn`,
+`--srwr`).
+
 ### Never deduplicate across providers
 
 A live-verified real case, not a hypothetical: DGT and Consell de

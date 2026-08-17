@@ -20,7 +20,7 @@ PACKAGE_ROOT = Path(inspect.getfile(inspect.getmodule(providers))).parent
 
 # Top-level packages/modules that are infrastructure, not providers, and are
 # deliberately not in the registry.
-_NON_PROVIDER_MODULES = {"common", "registry", "exceptions", "ogc", "socrata"}
+_NON_PROVIDER_MODULES = {"common", "registry", "exceptions", "ogc", "socrata", "query"}
 
 
 def test_every_import_line_actually_works():
